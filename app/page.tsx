@@ -1,65 +1,125 @@
-import Image from "next/image";
+"use client";
+import { motion } from "framer-motion";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="relative min-h-[80vh] flex flex-col justify-center items-start overflow-hidden">
+      
+      
+      <div className="absolute top-20 right-0 w-64 h-64 bg-blue-100/40 rounded-full blur-3xl -z-10 animate-pulse" />
+      <div className="absolute bottom-10 left-20 w-40 h-40 bg-purple-100/30 rounded-full blur-3xl -z-10" />
+
+      
+      <header className="space-y-6 max-w-4xl">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          className="flex items-center gap-3"
+        >
+          <span className="px-3 py-1 bg-black text-white text-xs font-bold rounded-full tracking-widest uppercase">
+            Learner & Researcher
+          </span>
+          <motion.span 
+            animate={{ rotate: [0, 20, 0] }} 
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="text-2xl"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+            👋
+          </motion.span>
+        </motion.div>
+
+        <motion.h1 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          className="text-7xl md:text-8 font-black tracking-tighter leading-none">
+           
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-500">
+            A Tech Enthusiast.
+          </span>
+        </motion.h1>
+
+        <motion.p 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5, duration: 1 }}
+          className="text-xl md:text- text-gray-600 max-w-2xl leading-relaxed"
+        >
+          I am a final year graduate student focused on the challenge of <strong>Resource-Constrained AI</strong>. While many aim for the largest models, I am fascinated by how we can optimize Deep Learning and Computer Vision to run efficiently on everyday devices.
+          I spend my time researching how to reduce the computational footprint of <strong> Neural Networks</strong> without sacrificing their intelligence. Deeply invested in the geometry of data.
+          Specializing in 
+          <strong> Graph Neural Networks</strong> and <strong>Vision Architectures</strong> to solve 
+          complex scientific challenges.
+        </motion.p>
+      </header>
+
+      {/* --- ANIMATED CARDS (THE "MESSAGES") --- */}
+      <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+        
+        {/* Card 1 */}
+        <motion.div 
+          whileHover={{ y: -10 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.7 }}
+          className="p-6 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50"
+        >
+          <div className="text-3xl mb-4">🔬</div>
+          <h3 className="font-bold text-lg">Efficient Architectures</h3>
+          <p className="text-sm text-gray-500 mt-2">Specializing in model pruning, quantization, and distillation to fit big ideas into small chips.</p>
+        </motion.div>
+
+        {/* Card 2 */}
+        <motion.div 
+          whileHover={{ y: -10 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.9 }}
+          className="p-6 rounded-3xl bg-gradient-to-br from-blue-50 to-white border border-blue-100 shadow-xl shadow-blue-100/20"
+        >
+          <div className="text-3xl mb-4">⚡</div>
+          <h3 className="font-bold text-lg">Deep Learning Systems</h3>
+          <p className="text-sm text-gray-500 mt-2">Investigating the underlying math of
+             Neural Networks to improve performance in hardware-limited settings..</p>
+        </motion.div>
+
+        {/* Card 3 */}
+        <motion.div 
+          whileHover={{ y: -10 }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.1 }}
+          className="p-6 rounded-3xl bg-white border border-gray-100 shadow-xl shadow-gray-100/50"
+        >
+          <div className="text-3xl mb-4">🧠</div>
+          <h3 className="font-bold text-lg">Computer Vision: </h3>
+          <p className="text-sm text-gray-500 mt-2">Exploring how machines perceive the world using optimized, 
+            real-time visual data processing.</p>
+        </motion.div>
+      </div>
+
+      {/* --- FLOATING EMOJI DECOR --- */}
+      <motion.div
+        animate={{ 
+          y: [0, -15, 0],
+          rotate: [0, 5, -5, 0]
+        }}
+        transition={{ repeat: Infinity, duration: 4 }}
+        className="absolute top-1/4 right-10 text-4xl hidden lg:block"
+      >
+        🛰️
+      </motion.div>
+      <motion.div
+        animate={{ 
+          y: [0, 15, 0],
+          x: [0, 10, 0]
+        }}
+        transition={{ repeat: Infinity, duration: 5, delay: 1 }}
+        className="absolute bottom-1/4 right-1/3 text-4xl hidden lg:block"
+      >
+        ⚛️
+      </motion.div>
     </div>
   );
 }
